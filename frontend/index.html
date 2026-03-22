@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Finance Guard</title>
+</head>
+<body>
+    <h1>AI Finance Guard</h1>
+    <textarea id="message" placeholder="Paste message here"></textarea><br>
+    <button onclick="analyze()">Analyze</button>
+    <h3 id="result"></h3>
+
+<script>
+async function analyze() {
+    const text = document.getElementById("message").value;
+    const res = await fetch("http://127.0.0.1:8000/analyze", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({text})
+    });
+    const data = await res.json();
+    document.getElementById("result").innerText =
+        "Risk: " + data.risk + "\nReason: " + data.reason + "\nKeywords: " + data.keywords;
+}
+</script>
+</body>
+</html>
